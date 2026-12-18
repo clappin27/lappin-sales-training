@@ -2,8 +2,10 @@ import 'server-only';
 import { createClient } from '@supabase/supabase-js';
 
 export function db() {
-  const url = process.env.SUPABASE_URL, key = process.env.SUPABASE_SECRET_KEY;
-  if (!url || !key) throw new Error('SUPABASE_URL and SUPABASE_SECRET_KEY must be set');
+  // The project address is not a secret, so it has a default. Only the key must be set in Vercel.
+  const url = process.env.SUPABASE_URL || 'https://mqihdiftonrgavhmdhmm.supabase.co';
+  const key = process.env.SUPABASE_SECRET_KEY;
+  if (!key) throw new Error('SUPABASE_SECRET_KEY must be set');
   return createClient(url, key, { auth: { persistSession: false } });
 }
 
